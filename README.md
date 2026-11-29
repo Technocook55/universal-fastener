@@ -1,11 +1,27 @@
 # Universal Fastener Generator
 
 `UniversalFastener.scad` creates printable bolts, nuts, washers, knobs, sets,
-kits, and CNC fixture hardware. It works in OpenSCAD and MakerWorld Parametric
-Model Maker. BOSL2 is the only dependency.
+kits, and CNC fixture hardware in OpenSCAD. BOSL2 is the only additional library.
 
 This guide explains how the generator builds a part, what every selectable item
 means, what every Customizer variable controls, and how to create common groups.
+
+## Install OpenSCAD and BOSL2
+
+1. Install [OpenSCAD](https://openscad.org/downloads.html). BOSL2 requires
+   OpenSCAD 2021.01 or later. This generator was tested with OpenSCAD 2021.01 and
+   [BOSL2 v2.0.788](https://github.com/BelfrySCAD/BOSL2/archive/1351a9f7e5f30a95228e580d167fd4f2e184ad2c.zip).
+2. Extract the entire BOSL2 ZIP and rename the extracted folder `BOSL2`.
+3. In OpenSCAD, open **Help → Library Info** and find **User Library Path**.
+   Create that directory if needed, then move the `BOSL2` folder into it. Both
+   `BOSL2/std.scad` and `BOSL2/threading.scad` should be directly inside it.
+4. Reopen `UniversalFastener.scad` and preview the default bolt with **F5**. If
+   OpenSCAD reports that it cannot open a BOSL2 include, check the folder name
+   and make sure the ZIP did not create an extra nested folder.
+
+See the [BOSL2 installation guide](https://github.com/BelfrySCAD/BOSL2#installation)
+for other library paths and `OPENSCADPATH` setup. MakerWorld Parametric Model
+Maker compatibility still needs verification.
 
 ## Quick start
 
@@ -468,6 +484,20 @@ The **Hidden** section contains implementation constants and resolved database
 values. They are not intended as user controls.
 
 ## Printing and fit guidance
+
+For an initial fit test, generate one matching hex bolt and hex nut for each of
+the following sizes. For both, use `part_type="bolt_nut_set"`,
+`thread_series="coarse"`, `thread_direction="right"`, `thread_length=0`,
+`head_type="hex"`, `nut_type="hex"`, `auto_clearance=true`, and
+`quality_mode="standard"`.
+
+| Set | `thread_system` | `size` | `bolt_length` | Thread pitch | Automatic clearance |
+|---|---|---|---:|---|---:|
+| M8 × 1.25 | `metric` | `M8` | 25 mm | 1.25 mm | 0.35 mm |
+| 3/8-16 UNC | `imperial` | `3/8` | 38.1 mm | 16 TPI | 0.40 mm |
+
+Check that each nut starts by hand and runs the full threaded length. If you
+adjust the clearance, record the value that worked with your printer and material.
 
 - Start with `quality_mode="draft"` while testing dimensions, then render the
   final part with `standard` or `fine`.
